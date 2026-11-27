@@ -464,14 +464,14 @@ const Home = () => {
                     <h5 className="relative text-base md:text-lg font-black tracking-tight text-black mb-3">
                       {p.title}
                     </h5>
-                    <p className="relative text-xs md:text-sm font-semibold text-black/70 mb-3 leading-relaxed">
-                      <span className="font-mono text-[11px] uppercase tracking-widest text-black/55 font-black mr-1">
+                    <p className="relative text-xs md:text-sm font-semibold text-black/90 mb-3 leading-relaxed">
+                      <span className="font-mono text-[11px] uppercase tracking-widest text-black/75 font-black mr-1">
                         Problem ·
                       </span>
                       {p.problem}
                     </p>
-                    <p className="relative text-xs md:text-sm text-black/70 mb-4 leading-relaxed font-medium flex-1">
-                      <span className="font-mono text-[11px] uppercase tracking-widest text-black/55 font-black mr-1">
+                    <p className="relative text-xs md:text-sm text-black/85 mb-4 leading-relaxed font-medium flex-1">
+                      <span className="font-mono text-[11px] uppercase tracking-widest text-black/75 font-black mr-1">
                         Built ·
                       </span>
                       {p.built}

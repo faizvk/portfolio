@@ -1,11 +1,12 @@
-/* Faint by default, stronger on card hover. Uses individual transform
-   properties so SVG position attributes are not overridden. */
+/* Uses individual transform properties so SVG position attributes are
+   not overridden. */
+/* Very faint behind the card text, a little stronger on hover. */
 .work-scene {
-  opacity: 0.24;
+  opacity: 0.1;
   transition: opacity 0.4s ease;
 }
 .group:hover .work-scene {
-  opacity: 0.45;
+  opacity: 0.18;
 }
 .work-scene * {
   animation-duration: 6s;

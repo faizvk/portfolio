@@ -8,9 +8,9 @@ const L = "#C5F542";
 const K = "#000";
 const MONO = "Geist Mono, ui-monospace, monospace";
 
-function Agents() {
+function Agents({ vb }) {
   return (
-    <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+    <svg viewBox={vb} preserveAspectRatio="xMidYMid slice">
       <g transform="translate(30,40)">
         <rect className="ws-bubble" width="190" height="44" rx="22" fill={L} stroke={K} strokeWidth="2.5" />
         <text className="ws-bubble" x="18" y="27" fontFamily={MONO} fontSize="12" fontWeight="700">reply to my review</text>
@@ -33,9 +33,9 @@ function Agents() {
   );
 }
 
-function Webhooks() {
+function Webhooks({ vb }) {
   return (
-    <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+    <svg viewBox={vb} preserveAspectRatio="xMidYMid slice">
       <rect x="40" y="200" width="90" height="110" rx="14" fill="#fff" stroke={K} strokeWidth="3" />
       {[225, 250, 275].map((y) => <rect key={y} x="58" y={y} width="54" height="8" rx="4" fill={K} opacity=".4" />)}
       {[0, 1, 2].map((i) => {
@@ -58,9 +58,9 @@ function Webhooks() {
   );
 }
 
-function ScanReport() {
+function ScanReport({ vb }) {
   return (
-    <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+    <svg viewBox={vb} preserveAspectRatio="xMidYMid slice">
       <g transform="translate(200,200)">
         <path d="M-120 0 A120 120 0 0 1 120 0" fill="none" stroke={K} strokeOpacity=".15" strokeWidth="22" strokeLinecap="round" />
         <path d="M-120 0 A120 120 0 0 1 120 0" fill="none" stroke={L} strokeWidth="22" strokeLinecap="round" pathLength="100" className="ws-gauge" />
@@ -78,9 +78,9 @@ function ScanReport() {
   );
 }
 
-function LeadGen() {
+function LeadGen({ vb }) {
   return (
-    <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+    <svg viewBox={vb} preserveAspectRatio="xMidYMid slice">
       <rect x="30" y="40" width="260" height="190" rx="16" fill="#fff" stroke={K} strokeWidth="3" />
       <rect x="30" y="40" width="260" height="30" rx="16" fill={K} />
       {[95, 120, 145].map((y, i) => <rect key={y} x="55" y={y} width={[180, 140, 160][i]} height="10" rx="5" fill={K} opacity=".3" />)}
@@ -98,9 +98,9 @@ function LeadGen() {
   );
 }
 
-function Support() {
+function Support({ vb }) {
   return (
-    <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+    <svg viewBox={vb} preserveAspectRatio="xMidYMid slice">
       <g transform="translate(300,90)" className="ws-bell">
         <path d="M-30 20 Q-30 -30 0 -30 Q30 -30 30 20 L40 32 H-40 Z" fill={L} stroke={K} strokeWidth="3" strokeLinejoin="round" />
         <circle cy="44" r="8" fill={K} />
@@ -120,10 +120,10 @@ function Support() {
   );
 }
 
-function Infra() {
+function Infra({ vb }) {
   const hex = "M0 -28 L24 -14 L24 14 L0 28 L-24 14 L-24 -14 Z";
   return (
-    <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+    <svg viewBox={vb} preserveAspectRatio="xMidYMid slice">
       {[[90, 90], [160, 90], [125, 150], [195, 150]].map(([x, y], i) => (
         <g key={i} transform={`translate(${x},${y})`}>
           <path d={hex} fill={i === 0 ? L : "#fff"} stroke={K} strokeWidth="3" className={i ? `ws-pod ws-p${i}` : ""} />
@@ -142,7 +142,7 @@ function Infra() {
   );
 }
 
-function Evals() {
+function Evals({ vb }) {
   // Test runs scroll past: each gets pass/fail, a latency bar and a token meter.
   const rows = [
     { ok: true, lat: 0.45, tok: 0.3 },
@@ -151,7 +151,7 @@ function Evals() {
     { ok: true, lat: 0.55, tok: 0.25 },
   ];
   return (
-    <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+    <svg viewBox={vb} preserveAspectRatio="xMidYMid slice">
       <text x="30" y="52" fontFamily={MONO} fontSize="12" fontWeight="700">eval run · model routing</text>
       {rows.map((r, i) => {
         const y = 80 + i * 88;
@@ -173,14 +173,23 @@ function Evals() {
   );
 }
 
-const SCENES = [Agents, Evals, Webhooks, ScanReport, LeadGen, Support, Infra];
+const SCENES = [
+  [Agents, "0 0 400 500"],
+  [Evals, "0 0 400 500"],
+  [Webhooks, "0 0 400 500"],
+  [ScanReport, "0 0 400 500"],
+  [LeadGen, "0 0 400 500"],
+  [Support, "0 0 400 500"],
+  [Infra, "0 0 400 500"],
+];
 
 export default function WorkScene({ index }) {
-  const Scene = SCENES[index];
-  if (!Scene) return null;
+  const entry = SCENES[index];
+  if (!entry) return null;
+  const [Scene, vb] = entry;
   return (
     <SceneFrame className="work-scene">
-      <Scene />
+      <Scene vb={vb} />
     </SceneFrame>
   );
 }
