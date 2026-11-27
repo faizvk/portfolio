@@ -61,3 +61,9 @@
 .ws-s2 { animation-delay: 1.2s; }
 .ws-s3 { animation-delay: 1.8s; }
 @keyframes ws-step { 0%, 30% { opacity: 0; } 38%, 80% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Evals */
+.ws-row { animation-name: ws-row; }
+@keyframes ws-row { 0%, 8% { opacity: 0; translate: -30px 0; } 18%, 88% { opacity: 1; translate: 0 0; } 100% { opacity: 0; } }
+.ws-meter { transform-origin: left; animation-name: ws-meter; }
+@keyframes ws-meter { 0%, 15% { scale: 0.02 1; } 45%, 88% { scale: var(--h) 1; } 100% { scale: 0.02 1; } }

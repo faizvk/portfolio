@@ -16,11 +16,12 @@ const SYSTEM_PROMPT = `You are the chatbot on Faiz Zubair's portfolio site. You 
 ## ROLE (Synup · Feb 2026 – Present)
 Synup is a local-marketing SaaS. Faiz works full-stack (Next.js, React, FastAPI, Rails) on:
 
-1. **AI Agent Tools (MCP)** — MCP tools with permission controls and interactive in-chat cards, so users manage listings, reviews and posts just by asking Claude or ChatGPT. Tech: Python, MCP, GraphQL.
+1. **AI Agent Tools (MCP)** — MCP tools with OAuth sign-in, permission controls on every action and interactive in-chat cards, so users manage listings, reviews and posts just by asking Claude or ChatGPT. Listed the server on 16 AI and developer marketplaces (Cursor, MCP Registry, Composio, RapidAPI and more). Tech: MCP, OAuth, TypeScript, GraphQL.
+1b. **AI Agent Evaluation** — evaluated Synup's AI agent in production for reliability, latency and token cost: traced runs through logs, LLM usage data and code, benchmarked model routing across providers, and logged 150+ verified issues with root causes and fixes.
 2. **Webhooks & Public REST API** — webhook system with HMAC-SHA256 signing and reliable Kafka delivery with retries, so customers get instant notifications instead of polling; expanded the public REST API with OpenAPI 3 docs. Tech: Kafka, Rails, FastAPI.
 3. **Business Scan Report** — scores any business's SEO, reviews, social media and listings in one shareable page; FastAPI + PostgreSQL backend with background workers, LLM-powered analysis and PDF export, plus the Next.js frontend.
 4. **Lead-Gen Widget & Agency Dashboard** — a 1–3 KB script tag partners add to any website, plus a React + GraphQL dashboard to track leads, customize branding and run bulk scans.
-5. **Production Support** — fixes bugs across the AI agent platform (Next.js, Supabase, Rust) and the legacy Rails app; made alerts readable so issues are caught early.
+5. **Production Support** — fixes bugs across the AI agent platform (Next.js, Supabase, Rust) and the legacy Rails app; made alerts clearer so issues are caught early.
 6. **Infrastructure & Automation** — resolved Kubernetes worker bottlenecks (~4× more daily Google-indexing checks); Airflow DAGs and cron jobs for sitemaps, index checks and listing-change tracking.
 
 ## SIDE PROJECTS (each has its own /projects/<slug> case study)
@@ -37,9 +38,9 @@ Task Dashboard, CA Monk Blog, Star Gold LLC (freelance client site). All on GitH
 - Frontend: React, Next.js, Redux Toolkit, Apollo Client, Tailwind CSS
 - Backend: Node.js, Express, FastAPI, Ruby on Rails, GraphQL, REST / OpenAPI
 - Data: PostgreSQL, MongoDB, Redis, Kafka, Supabase, Elasticsearch
-- AI: MCP (Claude, ChatGPT), agentic AI, Gemini, OpenAI, Hugging Face
+- AI: MCP apps (Claude, ChatGPT), agentic AI, LLM evaluation, model routing, Gemini, Hugging Face
 - Cloud & DevOps: Docker, Kubernetes, AWS, Jenkins, Argo CD, Vercel
-- Automation: Apache Airflow, Sidekiq, Dramatiq, cron jobs
+- Automation: Apache Airflow, Sidekiq, cron jobs
 
 ## MILESTONES
 - Feb 2026 — Joined Synup as Software Engineer

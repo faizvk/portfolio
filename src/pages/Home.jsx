@@ -239,7 +239,8 @@ const Home = () => {
               local-marketing SaaS. I build full-stack products with Next.js,
               React, FastAPI and Rails — from AI agent tools (MCP) that let
               customers run the product from Claude and ChatGPT, to webhooks,
-              public APIs and analytics reports.
+              public APIs and analytics reports — with a focus on making AI
+              features reliable, secure and cost-aware.
             </p>
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
               <a
@@ -364,9 +365,9 @@ const Home = () => {
                   <strong className="text-black font-black">
                     full-stack across FastAPI services and React frontends
                   </strong>{" "}
-                  on AI agent tools, webhooks, public APIs, an analytics report
-                  with its lead-gen widget and agency dashboard, plus production
-                  support across the platform.
+                  on AI agent tools and their evaluation, webhooks, public APIs,
+                  an analytics report with its lead-gen widget and agency
+                  dashboard, plus production support across the platform.
                 </p>
               </div>
               <div className="flex md:flex-col gap-2 md:gap-3">
@@ -391,15 +392,23 @@ const Home = () => {
                     problem:
                       "Customers wanted to manage listings, reviews and posts without clicking through dashboards.",
                     built:
-                      "Built MCP (Model Context Protocol) tools with permission controls and interactive in-chat cards, so users manage these features just by asking Claude or ChatGPT.",
-                    tech: ["Python", "MCP", "GraphQL", "TypeScript"],
+                      "Built MCP (Model Context Protocol) tools with OAuth sign-in, permission controls on every action and interactive in-chat cards, so users manage these features just by asking Claude or ChatGPT. Listed the server on 16 AI and developer marketplaces, including Cursor, the MCP Registry, Composio and RapidAPI.",
+                    tech: ["MCP", "OAuth", "TypeScript", "GraphQL"],
+                  },
+                  {
+                    title: "AI Agent Evaluation",
+                    problem:
+                      "An AI agent can look fine in a demo and still be slow, costly or wrong with real use.",
+                    built:
+                      "Evaluated Synup's AI agent in production for reliability, latency and token cost, tracing runs through logs, LLM usage data and code and benchmarking model routing; logged 150+ verified issues with root causes and fixes.",
+                    tech: ["LLM Evals", "Model Routing", "Observability", "SQL"],
                   },
                   {
                     title: "Webhooks & Public REST API",
                     problem:
                       "Customers had to keep polling the API to find out when their data changed.",
                     built:
-                      "Built a webhook system with HMAC-SHA256 signing and reliable Kafka delivery with retries, so customers get instant notifications. Expanded the public REST API with OpenAPI 3 docs.",
+                      "Built a webhook system so customers are notified the moment their data changes, with HMAC-SHA256 signed payloads and idempotent Kafka delivery with retries. Expanded the public REST API with OpenAPI 3 docs.",
                     tech: ["Kafka", "Rails", "FastAPI", "OpenAPI 3"],
                   },
                   {
@@ -407,7 +416,7 @@ const Home = () => {
                     problem:
                       "Businesses had no single place to see how they look online.",
                     built:
-                      "Built a report that scores any business's SEO, reviews, social media and listings in one shareable page: FastAPI + PostgreSQL backend with background workers, LLM-powered analysis and PDF export, plus the Next.js frontend.",
+                      "Built a report that scores any business's SEO, reviews, social media and listings on one shareable page: a FastAPI + PostgreSQL backend with background workers, LLM-powered analysis and PDF export, and a Next.js frontend.",
                     tech: ["FastAPI", "PostgreSQL", "Next.js", "LLMs"],
                   },
                   {
@@ -415,15 +424,15 @@ const Home = () => {
                     problem:
                       "Partners wanted the report on their own websites to capture leads.",
                     built:
-                      "Turned the report into a lead-generation tool partners add to any website with one 1–3 KB script tag, and built the React + GraphQL dashboard to track leads, customize branding and run bulk scans.",
-                    tech: ["React", "TypeScript", "GraphQL", "AG Grid"],
+                      "Turned the report into a lead-generation tool partners add to any website with a single 1–3 KB script tag, and built the React + GraphQL dashboard to track leads, customize branding and run bulk scans.",
+                    tech: ["React", "TypeScript", "GraphQL", "Next.js"],
                   },
                   {
                     title: "Production Support",
                     problem:
                       "Customer workflows broke in ways that were slow to spot and fix.",
                     built:
-                      "Fixed bugs across the AI agent platform (Next.js, Supabase, Rust) and the legacy Rails app, and made alerts readable so issues are caught early.",
+                      "Fixed bugs across the AI agent platform (Next.js, Supabase, Rust) and the legacy Rails app, and made alerts clearer so issues are caught early.",
                     tech: ["Next.js", "Supabase", "Rust", "Rails"],
                   },
                   {
@@ -431,7 +440,7 @@ const Home = () => {
                     problem:
                       "Background workers couldn't keep up with daily checks on directory websites.",
                     built:
-                      "Resolved Kubernetes worker bottlenecks, raising daily Google-indexing checks ~4×, and built Airflow DAGs and cron jobs for sitemaps, index checks and listing-change tracking.",
+                      "Resolved Kubernetes worker bottlenecks, raising daily Google-indexing checks on Synup's directory websites ~4×, and built Airflow DAGs and cron jobs for sitemaps, index checks and listing-change tracking.",
                     tech: ["Kubernetes", "Airflow", "Python", "AWS"],
                   },
                 ].map((p, i) => (

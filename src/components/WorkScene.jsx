@@ -142,7 +142,38 @@ function Infra() {
   );
 }
 
-const SCENES = [Agents, Webhooks, ScanReport, LeadGen, Support, Infra];
+function Evals() {
+  // Test runs scroll past: each gets pass/fail, a latency bar and a token meter.
+  const rows = [
+    { ok: true, lat: 0.45, tok: 0.3 },
+    { ok: false, lat: 0.9, tok: 0.85 },
+    { ok: true, lat: 0.35, tok: 0.4 },
+    { ok: true, lat: 0.55, tok: 0.25 },
+  ];
+  return (
+    <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+      <text x="30" y="52" fontFamily={MONO} fontSize="12" fontWeight="700">eval run · model routing</text>
+      {rows.map((r, i) => {
+        const y = 80 + i * 88;
+        return (
+          <g key={i} className={`ws-row ws-s${i}`}>
+            <rect x="30" y={y} width="340" height="68" rx="14" fill="#fff" stroke={K} strokeWidth="2.5" />
+            <circle cx="62" cy={y + 34} r="16" fill={r.ok ? L : "#fff"} stroke={K} strokeWidth="2.5" />
+            <path d={r.ok ? `M54 ${y + 34}l6 6 11 -12` : `M55 ${y + 27}l14 14M69 ${y + 27}l-14 14`} stroke={K} strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <text x="94" y={y + 26} fontFamily={MONO} fontSize="10" fontWeight="700">latency</text>
+            <rect x="94" y={y + 32} width="120" height="10" rx="5" fill={K} opacity=".12" />
+            <rect x="94" y={y + 32} width="120" height="10" rx="5" fill={r.ok ? L : K} stroke={K} strokeWidth="1.5" className="ws-meter" style={{ "--h": r.lat }} />
+            <text x="232" y={y + 26} fontFamily={MONO} fontSize="10" fontWeight="700">tokens</text>
+            <rect x="232" y={y + 32} width="118" height="10" rx="5" fill={K} opacity=".12" />
+            <rect x="232" y={y + 32} width="118" height="10" rx="5" fill={r.ok ? L : K} stroke={K} strokeWidth="1.5" className="ws-meter" style={{ "--h": r.tok }} />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+const SCENES = [Agents, Evals, Webhooks, ScanReport, LeadGen, Support, Infra];
 
 export default function WorkScene({ index }) {
   const Scene = SCENES[index];
