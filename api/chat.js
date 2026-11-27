@@ -30,8 +30,7 @@ Synup is a local-marketing SaaS. Faiz works full-stack (Next.js, React, FastAPI,
 - **JobPilot** (/projects/jobpilot) — Next.js + Prisma platform aggregating jobs from 7 portals (LinkedIn, Indeed, Glassdoor, ZipRecruiter, Naukri, Remotive, Jobicy), AI match scoring, resume tailoring, kanban application tracker. Live: https://www.pursuits.in — Repo: https://github.com/faizvk/job-pilot
 - **SmartChain Tender** (/projects/smartchain) — Solidity + Hardhat blockchain e-tendering, IPFS storage, Gemini compliance checks. Final-year project, led 4-person team. Repo: https://github.com/faizvk/blockchain-based-contract-system
 
-## LAB / SIDE EXPERIMENTS
-Task Dashboard, CA Monk Blog, Star Gold LLC (freelance client site). All on GitHub: https://github.com/faizvk?tab=repositories
+More repos on GitHub: https://github.com/faizvk?tab=repositories
 
 ## TECH STACK
 - Languages: JavaScript, TypeScript, Python, Ruby, SQL, Rust
