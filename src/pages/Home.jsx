@@ -241,7 +241,7 @@ const Home = () => {
               public APIs and analytics reports — with a focus on making AI
               features reliable, secure and cost-aware.
             </p>
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+            <div className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-4 sm:gap-5">
               <a
                 href="#contact"
                 className="group shine relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-5 bg-[#C5F542] text-black rounded-full font-black text-xs uppercase tracking-widest border-2 border-black shadow-[4px_4px_0_0_#000] hover:shadow-[2px_2px_0_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] transition-all"
@@ -249,7 +249,15 @@ const Home = () => {
                 <span>Get in touch</span>
                 <ArrowUpRight size={16} className="arrow" />
               </a>
-              <div className="flex gap-3 border-l-0 sm:border-l-2 border-black/10 pl-0 sm:pl-6">
+              <a
+                href="/FaizZubair.pdf"
+                download="Faiz_Zubair_Resume.pdf"
+                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-5 bg-white text-black rounded-full font-black text-xs uppercase tracking-widest border-2 border-black shadow-[4px_4px_0_0_#000] hover:bg-[#EEFBC9] hover:shadow-[2px_2px_0_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] transition-all"
+              >
+                <Download size={16} />
+                <span>Resume</span>
+              </a>
+              <div className="flex gap-3">
                 <a
                   href="https://github.com/faizvk"
                   aria-label="GitHub profile"
